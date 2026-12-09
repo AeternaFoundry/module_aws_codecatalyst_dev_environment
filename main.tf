@@ -24,5 +24,14 @@ resource "aws_codecatalyst_dev_environment" "codecatalyst_dev_environments" {
       repository_name = repositories.value.repository_name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

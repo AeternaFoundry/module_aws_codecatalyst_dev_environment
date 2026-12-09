@@ -17,6 +17,10 @@ Optional:
     - repositories (block):
         - branch_name (optional)
         - repository_name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -37,6 +41,11 @@ EOT
       branch_name     = optional(string)
       repository_name = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
